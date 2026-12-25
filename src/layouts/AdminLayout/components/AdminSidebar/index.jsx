@@ -13,7 +13,7 @@ function AdminSidebar() {
             isActive ? `${styles.link} ${styles.active}` : styles.link
           }
         >
-          Tổng quan
+          Dashboard
         </NavLink>
         <NavLink
           to="/admin/users"
@@ -21,7 +21,7 @@ function AdminSidebar() {
             isActive ? `${styles.link} ${styles.active}` : styles.link
           }
         >
-          Người dùng
+          Quản lý Users
         </NavLink>
         <NavLink
           to="/admin/settings"

@@ -1,0 +1,24 @@
+.wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column; // Header ở trên, .body ở dưới
+}
+
+.body {
+  flex: 1;
+  display: flex; // AuthSidebar và nội dung nằm ngang
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  justify-content: center; // form nằm giữa
+  align-items: flex-start;
+  padding: 48px 20px;
+}
+
+@media (max-width: 720px) {
+  .body {
+    flex-direction: column; // màn hình hẹp: sidebar lên trên
+  }
+}

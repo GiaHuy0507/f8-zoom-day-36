@@ -61,6 +61,25 @@ function Posts() {
     setRetryCount((count) => count + 1);
   };
 
+  // Tính trang hiện tại từ URL. Đặt trước các lệnh return bên dưới
+  // vì useEffect đồng bộ URL (ngay sau) cần dùng currentPage.
+  const totalPages = Math.ceil(posts.length / POSTS_PER_PAGE);
+  const pageParam = searchParams.get("page");
+  const parsedPage = Number.parseInt(pageParam ?? "1", 10);
+  const requestedPage = Number.isNaN(parsedPage) ? 1 : parsedPage;
+  // Chặn trong khoảng [1, totalPages]: ?page=-5 -> 1, ?page=999 -> trang cuối
+  const currentPage = Math.min(Math.max(requestedPage, 1), totalPages || 1);
+
+  // Đồng bộ URL: thiếu ?page hoặc giá trị sai (abc, 999...) thì ghi lại
+  // đúng số trang đang hiển thị. replace: true để không thêm history entry,
+  // tránh bấm Back bị quay về URL sai.
+  useEffect(() => {
+    if (loading || error) return;
+    if (pageParam !== String(currentPage)) {
+      setSearchParams({ page: currentPage }, { replace: true });
+    }
+  }, [loading, error, pageParam, currentPage, setSearchParams]);
+
   if (loading) return <Loading />;
   if (error) {
     return (
@@ -73,10 +92,6 @@ function Posts() {
     );
   }
 
-  const totalPages = Math.ceil(posts.length / POSTS_PER_PAGE);
-  const parsedPage = Number.parseInt(searchParams.get("page") ?? "1", 10);
-  const requestedPage = Number.isNaN(parsedPage) ? 1 : parsedPage;
-  const currentPage = Math.min(Math.max(requestedPage, 1), totalPages || 1);
   const start = (currentPage - 1) * POSTS_PER_PAGE;
   const visiblePosts = posts.slice(start, start + POSTS_PER_PAGE);
 

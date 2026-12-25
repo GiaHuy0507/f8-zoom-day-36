@@ -1,0 +1,53 @@
+.sidebar {
+  flex: 0 0 240px;
+  padding: 24px 16px;
+  background: #fff;
+  border-right: 1px solid var(--border);
+}
+
+.label {
+  margin: 0 12px 12px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.navigation {
+  display: grid; // các link xếp dọc
+  gap: 4px;
+}
+
+.link {
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+
+  &:hover {
+    background: var(--bg);
+  }
+}
+
+.active {
+  background: #eff6ff;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .sidebar {
+    flex-basis: auto;
+    padding: 12px 16px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .navigation {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .link {
+    text-align: center;
+  }
+}

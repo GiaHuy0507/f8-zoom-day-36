@@ -1,0 +1,47 @@
+.wrapper {
+  min-height: 100vh; // phủ kín màn hình vì không có layout bao ngoài
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: #0f172a;
+  color: #e2e8f0;
+  text-align: center;
+}
+
+.code {
+  margin: 0;
+  font-size: 120px;
+  font-weight: 800;
+  line-height: 1;
+  color: #60a5fa;
+}
+
+.title {
+  margin: 16px 0 8px;
+}
+
+.message {
+  margin: 0 0 24px;
+  color: #94a3b8;
+
+  code {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #1e293b;
+    color: #e2e8f0;
+  }
+}
+
+.homeBtn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  text-decoration: none;
+
+  &:hover {
+    background: #1d4ed8;
+  }
+}
