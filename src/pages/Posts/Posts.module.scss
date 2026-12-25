@@ -1,0 +1,34 @@
+.list {
+  list-style: none; // bỏ dấu chấm đầu dòng
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.item {
+  padding: 16px 20px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.title {
+  font-weight: 600;
+  text-decoration: none;
+  text-transform: capitalize; // viết hoa chữ đầu mỗi từ
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.excerpt {
+  margin: 6px 0 0;
+  color: var(--muted);
+  // Chỉ hiện 2 dòng, phần thừa thành "..."
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

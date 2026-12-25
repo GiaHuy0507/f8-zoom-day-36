@@ -1,0 +1,29 @@
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 24px;
+
+  button {
+    padding: 6px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+
+    // nút bị disabled: mờ đi, không click được
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+
+  // trang hiện tại: nổi bật, KHÔNG bị mờ
+  .active,
+  .active:disabled {
+    background: #2563eb;
+    color: #fff;
+    opacity: 1;
+    cursor: default;
+  }
+}
